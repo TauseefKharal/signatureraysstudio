@@ -1725,23 +1725,8 @@
     let searchQuery = "";
     let currentCurrency = "PKR";
 
-    function getImagePath(base, suffix, ext = "jpeg") {
-      return `${base}${suffix}.${ext}`;
-    }
-
-    // Automatically tries .jpeg -> .png -> .jpg before falling back
-    function handleImgError(img, base, suffix, finalFallback) {
-      const step = Number(img.dataset.errStep || 0);
-      if (step === 0) {
-        img.dataset.errStep = "1";
-        img.src = getImagePath(base, suffix, "png");
-      } else if (step === 1) {
-        img.dataset.errStep = "2";
-        img.src = getImagePath(base, suffix, "jpg");
-      } else {
-        img.onerror = null;
-        img.src = finalFallback;
-      }
+    function getImagePath(base, suffix) {
+      return `${base}${suffix}.jpeg`;
     }
 
     function renderGallery() {
@@ -1766,8 +1751,8 @@
       }
 
       galleryGrid.innerHTML = filtered
-        .map(item => {
-          const defaultSrc = getImagePath(item.base, "", "jpeg");
+        .map((item, idx) => {
+          const defaultSrc = getImagePath(item.base, "");
           const viewButtons = item.views
             .map(
               (v, vIdx) => `
@@ -1787,7 +1772,7 @@
                   src="${defaultSrc}"
                   alt="${item.name} — ${item.collection}"
                   loading="lazy"
-                  onerror="handleImgError(this, '${item.base}', '', 'Brand Logo Circuler.png')"
+                  onerror="this.onerror=null; this.src='Brand Logo Circuler.png';"
                 />
               </div>
 
@@ -1810,7 +1795,7 @@
         .join("");
     }
 
-    // Switch image inside an individual card with automatic extension fallback
+    // Switch image inside an individual card with automatic fallback
     function switchCardImage(btn, base, suffix) {
       const card = btn.closest(".design-card");
       const img = card.querySelector(".card-media img");
@@ -1819,11 +1804,12 @@
       chips.forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
 
-      img.dataset.errStep = "0";
+      const fallbackSrc = getImagePath(base, "");
       img.onerror = function () {
-        handleImgError(this, base, suffix, getImagePath(base, "", "jpeg"));
+        this.onerror = null;
+        this.src = fallbackSrc;
       };
-      img.src = getImagePath(base, suffix, "jpeg");
+      img.src = getImagePath(base, suffix);
     }
 
     // Filter tabs & collection strip sync
@@ -1868,11 +1854,8 @@
       modalTitle.textContent = item.name;
       modalCollection.textContent = item.collection;
 
-      modalMainImg.dataset.errStep = "0";
-      modalMainImg.onerror = function () {
-        handleImgError(this, item.base, "", "Brand Logo Circuler.png");
-      };
-      modalMainImg.src = getImagePath(item.base, "", "jpeg");
+      const fallbackSrc = getImagePath(item.base, "");
+      modalMainImg.src = fallbackSrc;
 
       modalViewButtons.innerHTML = item.views
         .map(
@@ -1893,11 +1876,12 @@
       modalViewButtons.querySelectorAll(".view-chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
 
-      modalMainImg.dataset.errStep = "0";
+      const fallbackSrc = getImagePath(base, "");
       modalMainImg.onerror = function () {
-        handleImgError(this, base, suffix, getImagePath(base, "", "jpeg"));
+        this.onerror = null;
+        this.src = fallbackSrc;
       };
-      modalMainImg.src = getImagePath(base, suffix, "jpeg");
+      modalMainImg.src = getImagePath(base, suffix);
     }
 
     function closeModal() {
