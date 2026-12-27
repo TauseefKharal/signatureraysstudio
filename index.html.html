@@ -625,7 +625,6 @@
       margin-bottom: 14px;
     }
 
-    /* Quick View Switcher inside Card */
     .card-views {
       display: flex;
       flex-wrap: wrap;
@@ -1083,7 +1082,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="nav-logo" aria-label="Signature Rays Studio Home">
-        <img src="Brand logo green.png" alt="Signature Rays Studio Logo" onerror="this.src='Brand Logo.png'" />
+        <img src="Brand logo green.png" alt="Signature Rays Studio Logo" onerror="this.onerror=null; this.src='Brand Logo.png'" />
       </a>
 
       <ul class="nav-links" id="navLinks">
@@ -1137,13 +1136,13 @@
         </div>
       </div>
 
-      <!-- Visual Preview Collage using your actual designs -->
+      <!-- Visual Preview Collage -->
       <div class="hero-visual">
         <div class="hero-card-main">
           <img
-            src="SR-002-crystal.jpeg"
+            src="SR-002(B)-crystal.jpeg"
             alt="Fatima Noor Crystal Display"
-            onerror="this.src='SR-002.jpeg'"
+            onerror="this.onerror=null; this.src='SR-002.jpeg'"
           />
         </div>
         <div class="hero-card-stack">
@@ -1151,14 +1150,14 @@
             <img
               src="SRG-018-laptop.jpeg"
               alt="K & A Eternal Collection Laptop Mockup"
-              onerror="this.src='SRG-018.jpeg'"
+              onerror="this.onerror=null; this.src='SRG-018.jpeg'"
             />
           </div>
           <div class="hero-card-small">
             <img
               src="SRU-002-mobile.jpeg"
               alt="Sohaib Urdu Calligraphy Phone Case"
-              onerror="this.src='SRU-002.jpeg'"
+              onerror="this.onerror=null; this.src='SR-U-002.jpeg'"
             />
           </div>
         </div>
@@ -1232,9 +1231,7 @@
         </div>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Cards rendered dynamically by JavaScript -->
-      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
 
@@ -1249,7 +1246,6 @@
       </div>
 
       <div class="pricing-grid">
-        <!-- Tier 1 -->
         <div class="pricing-card">
           <div class="pricing-tier">Tier 01 &bull; Digital Essential</div>
           <h3 class="pricing-name">Signature Identity</h3>
@@ -1264,7 +1260,6 @@
           <button class="btn btn-outline" onclick="orderPackage('Signature Identity')">Order on WhatsApp</button>
         </div>
 
-        <!-- Tier 2 -->
         <div class="pricing-card featured">
           <div class="featured-tag">Most Popular</div>
           <div class="pricing-tier">Tier 02 &bull; Complete Showcase</div>
@@ -1280,7 +1275,6 @@
           <button class="btn btn-primary" onclick="orderPackage('Royal Atelier Suite')">Commission Suite</button>
         </div>
 
-        <!-- Tier 3 -->
         <div class="pricing-card">
           <div class="pricing-tier">Tier 03 &bull; Executive &amp; Gifting</div>
           <h3 class="pricing-name">Master Collector</h3>
@@ -1390,560 +1384,228 @@
     // 1. STUDIO CONFIGURATION — UPDATE YOUR WHATSAPP NUMBER HERE
     // =========================================================================
     const STUDIO_CONFIG = {
-      // Replace with your full WhatsApp number (country code + number, NO + or spaces)
-      // Example: "923001234567" for Pakistan or "8613800138000" for China
       whatsappNumber: "923000000000",
       instagramHandle: "@signature_rays_studio"
     };
 
     // =========================================================================
-    // 2. COMPLETE 24-DESIGN CATALOG (EXACT FILENAMES FROM YOUR  FOLDER)
-    // =========================================================================
-    // Mockup naming convention automatically mapped:
-    //   Brand Card : {base}.jpeg
-    //   Crystal    : {base}-crystal.jpeg
-    //   Mug        : {base}-mug.jpeg
-    //   Bottle     : {base}-bottle.jpeg
-    //   Laptop     : {base}-laptop.jpeg
-    //   Mobile     : {base}-mobile.jpeg
+    // 2. COMPLETE 24-DESIGN CATALOG (EXACT FILENAMES FROM YOUR REPOSITORY)
     // =========================================================================
     const DESIGNS = [
-      // Batch 1–4: Crystal & Mug Mockup Series
       {
-        base: "SR-002",
+        id: "SR-002",
         code: "SR-002(B)",
         name: "Fatima Noor",
         collection: "Royal Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SR-002.jpeg" },
+          { label: "Crystal", file: "SR-002(B)-crystal.jpeg" },
+          { label: "Mug", file: "SR-002(B)-mug.jpeg" }
         ]
       },
       {
-        base: "SR-E-001",
+        id: "SR-E-001",
         code: "SR-E-001",
         name: "Letter E",
         collection: "Botanical Monogram",
         category: "monograms",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SR-E-001.jpeg" },
+          { label: "Crystal", file: "SRE-001-crystal.jpeg" },
+          { label: "Mug", file: "SR-E-001-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-004",
+        id: "SRG-004",
         code: "SRG-004",
         name: "William",
         collection: "Artistic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-004.jpeg" },
+          { label: "Crystal", file: "SRG-004-crystal.jpeg" },
+          { label: "Mug", file: "SRG-004-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-005",
+        id: "SRG-005",
         code: "SRG-005",
         name: "Moeed Khan",
         collection: "Royal Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-005.jpeg" },
+          { label: "Crystal", file: "SRG-005-crystal.jpeg" },
+          { label: "Mug", file: "SRG-005-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-006",
+        id: "SRG-006",
         code: "SRG-006",
         name: "Jastin",
         collection: "Heritage Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-006.jpeg" },
+          { label: "Crystal", file: "SRG-006-crystal.jpeg" },
+          { label: "Mug", file: "SRG-006-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-007",
+        id: "SRG-007",
         code: "SRG-007",
         name: "Burhan Tareen",
         collection: "Royal Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-007.jpeg" },
+          { label: "Crystal", file: "SRG-007-crystal.jpeg" },
+          { label: "Mug", file: "SRG-007-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-008",
+        id: "SRG-008",
         code: "SRG-008",
         name: "Toua",
         collection: "Artistic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-008.jpeg" },
+          { label: "Crystal", file: "SRG-008-crystal.jpeg" },
+          { label: "Mug", file: "SRG-008-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-009",
+        id: "SRG-009",
         code: "SRG-009",
         name: "Namoon",
         collection: "Artistic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-009.jpeg" },
+          { label: "Crystal", file: "SRG-009-crystal.jpeg" },
+          { label: "Mug", file: "SRG-009-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-010",
+        id: "SRG-010",
         code: "SRG-010",
         name: "Saira",
         collection: "Floral Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-010.jpeg" },
+          { label: "Crystal", file: "SRG-010-crystal.jpeg" },
+          { label: "Mug", file: "SRG-010-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-011",
+        id: "SRG-011",
         code: "SRG-011",
         name: "Qinxue Li",
         collection: "Imperial Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-011.jpeg" },
+          { label: "Crystal", file: "SRG-011-crystal.jpeg" },
+          { label: "Mug", file: "SRG-011-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-012",
+        id: "SRG-012",
         code: "SRG-012",
         name: "Yanming",
         collection: "Artistic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-012.jpeg" },
+          { label: "Crystal", file: "SRG-012-crystal.jpeg" },
+          { label: "Mug", file: "SRG-012-mug.jpeg" }
         ]
       },
       {
-        base: "SRG-0013",
+        id: "SRG-0013",
         code: "SRG-0013",
         name: "Ayesha",
         collection: "Majestic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Crystal", suffix: "-crystal" },
-          { label: "Mug", suffix: "-mug" }
+          { label: "Brand Card", file: "SRG-0013.jpeg" },
+          { label: "Crystal", file: "SRG-013-crystal.jpeg" },
+          { label: "Mug", file: "SRG-013-mug.jpeg" }
         ]
       },
-
-      // Bottle, Laptop & Mobile Backside Mockup Series
       {
-        base: "SRG-014",
+        id: "SRG-014",
         code: "SRG-014",
         name: "Wang Yuting",
         collection: "Celestial Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
+          { label: "Brand Card", file: "SRG-014.jpeg" },
+          { label: "Bottle", file: "SRG-014-bottle.jpeg" },
+          { label: "Laptop", file: "SRG-014-laptop.jpeg" },
+          { label: "Mobile", file: "SRG-014-mobile.jpeg" }
         ]
       },
       {
-        base: "SRG-16",
+        id: "SRG-16",
         code: "SRG-016",
         name: "Mehfooz ul Haq",
         collection: "Timeless Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
+          { label: "Brand Card", file: "SRG-16.jpeg" },
+          { label: "Bottle", file: "SRG-016-bottle.jpeg" },
+          { label: "Laptop", file: "SRG-016-laptop.jpeg" },
+          { label: "Mobile", file: "SRG-016-mobile.jpeg" }
         ]
       },
       {
-        base: "SRG-018",
+        id: "SRG-018",
         code: "SRG-018",
         name: "K & A",
         collection: "Eternal Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
+          { label: "Brand Card", file: "SRG-018.jpeg" },
+          { label: "Bottle", file: "SRG-018-bottle.jpeg" },
+          { label: "Laptop", file: "SRG-018-laptop.jpeg" },
+          { label: "Mobile", file: "SRG-018-mobile.jpeg" }
         ]
       },
       {
-        base: "SRG-0019",
+        id: "SRG-0019",
         code: "SRG-19(B)",
         name: "Yin Minhao · 殷民昊",
         collection: "Majestic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
+          { label: "Brand Card", file: "SRG-0019.jpeg" },
+          { label: "Bottle", file: "SRG-19(B)-bottle.jpeg" },
+          { label: "Laptop", file: "SRG-19(B)-laptop.jpeg" },
+          { label: "Mobile", file: "SRG-19(B)-mobile.jpeg" }
         ]
       },
       {
-        base: "SRG-019",
+        id: "SRG-019",
         code: "SRG-019",
         name: "Yin Minhao · 殷民昊",
         collection: "Majestic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
+          { label: "Brand Card", file: "SRG-019.jpeg" },
+          { label: "Bottle", file: "SRG-019-bottle.jpeg" },
+          { label: "Laptop", file: "SRG-019-laptop.jpeg" },
+          { label: "Mobile", file: "SRG-019-mobile.jpeg" }
         ]
       },
       {
-        base: "SRG-022",
+        id: "SRG-022",
         code: "SRG-22",
         name: "Yi Zi Yi",
         collection: "Majestic Collection",
         category: "signatures",
         views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SR-M-001",
-        code: "SR-M-001",
-        name: "Letter M",
-        collection: "Botanical Collection",
-        category: "monograms",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SR-R-001",
-        code: "SR-R-001",
-        name: "Letter R",
-        collection: "Botanical Collection",
-        category: "monograms",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SRU-002",
-        code: "SRU-002",
-        name: "Sohaib · صہیب",
-        collection: "Unique Collection",
-        category: "vertical",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SRV-015",
-        code: "SRG-015",
-        name: "Ju Xingyu",
-        collection: "Ethereal Collection",
-        category: "vertical",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SRV-U-017",
-        code: "SRG-017",
-        name: "Asim · عاصم",
-        collection: "Royal Collection",
-        category: "vertical",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      },
-      {
-        base: "SRV-U-21",
-        code: "SRG-21",
-        name: "Ali · علی",
-        collection: "Majestic Collection",
-        category: "vertical",
-        views: [
-          { label: "Brand Card", suffix: "" },
-          { label: "Bottle", suffix: "-bottle" },
-          { label: "Laptop", suffix: "-laptop" },
-          { label: "Mobile", suffix: "-mobile" }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 3. GALLERY RENDERING & INTERACTIVITY
-    // =========================================================================
-    const galleryGrid = document.getElementById("galleryGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filterTabs = document.querySelectorAll(".filter-tab");
-    const collectionCards = document.querySelectorAll(".collection-pill-card");
-
-    let activeCategory = "all";
-    let searchQuery = "";
-    let currentCurrency = "PKR";
-
-    function getImagePath(base, suffix) {
-      return `${base}${suffix}.jpeg`;
-    }
-
-    function renderGallery() {
-      const filtered = DESIGNS.filter(item => {
-        const matchesCat = activeCategory === "all" || item.category === activeCategory;
-        const q = searchQuery.toLowerCase().trim();
-        const matchesSearch =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.code.toLowerCase().includes(q) ||
-          item.collection.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        galleryGrid.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted);">
-            No designs matched "<strong>${searchQuery}</strong>". Try searching by name or code (e.g., Ayesha, Letter R, SRG-018).
-          </div>
-        `;
-        return;
-      }
-
-      galleryGrid.innerHTML = filtered
-        .map((item, idx) => {
-          const defaultSrc = getImagePath(item.base, "");
-          const viewButtons = item.views
-            .map(
-              (v, vIdx) => `
-              <button
-                class="view-chip ${vIdx === 0 ? "active" : ""}"
-                onclick="switchCardImage(this, '${item.base}', '${v.suffix}')"
-              >${v.label}</button>`
-            )
-            .join("");
-
-          return `
-            <article class="design-card">
-              <div class="card-media" onclick="openModal('${item.base}')">
-                <span class="card-code-badge">${item.code}</span>
-                <span class="card-mockup-pill">${item.views.length} Views</span>
-                <img
-                  src="${defaultSrc}"
-                  alt="${item.name} — ${item.collection}"
-                  loading="lazy"
-                  onerror="this.onerror=null; this.src='Brand Logo Circuler.png';"
-                />
-              </div>
-
-              <div class="card-body">
-                <div class="card-collection">${item.collection}</div>
-                <h3 class="card-title">${item.name}</h3>
-
-                <div class="card-views">
-                  ${viewButtons}
-                </div>
-
-                <div class="card-footer">
-                  <button class="btn btn-outline" onclick="openModal('${item.base}')">Preview</button>
-                  <button class="btn btn-primary" onclick="orderDesign('${item.code}', '${item.name}')">Order</button>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    // Switch image inside an individual card with automatic fallback
-    function switchCardImage(btn, base, suffix) {
-      const card = btn.closest(".design-card");
-      const img = card.querySelector(".card-media img");
-      const chips = card.querySelectorAll(".view-chip");
-
-      chips.forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-
-      const fallbackSrc = getImagePath(base, "");
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackSrc;
-      };
-      img.src = getImagePath(base, suffix);
-    }
-
-    // Filter tabs & collection strip sync
-    function setCategory(cat) {
-      activeCategory = cat;
-      filterTabs.forEach(t => t.classList.toggle("active", t.dataset.filter === cat));
-      collectionCards.forEach(c => c.classList.remove("active"));
-      renderGallery();
-    }
-
-    function selectCategory(cat, el) {
-      setCategory(cat);
-      if (el) el.classList.add("active");
-      document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
-    }
-
-    filterTabs.forEach(tab => {
-      tab.addEventListener("click", () => setCategory(tab.dataset.filter));
-    });
-
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderGallery();
-    });
-
-    // =========================================================================
-    // 4. LIGHTBOX MODAL
-    // =========================================================================
-    const modal = document.getElementById("designModal");
-    const modalMainImg = document.getElementById("modalMainImg");
-    const modalCode = document.getElementById("modalCode");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalCollection = document.getElementById("modalCollection");
-    const modalViewButtons = document.getElementById("modalViewButtons");
-    const modalOrderBtn = document.getElementById("modalOrderBtn");
-
-    function openModal(base) {
-      const item = DESIGNS.find(d => d.base === base);
-      if (!item) return;
-
-      modalCode.textContent = item.code;
-      modalTitle.textContent = item.name;
-      modalCollection.textContent = item.collection;
-
-      const fallbackSrc = getImagePath(item.base, "");
-      modalMainImg.src = fallbackSrc;
-
-      modalViewButtons.innerHTML = item.views
-        .map(
-          (v, idx) => `
-          <button
-            class="view-chip ${idx === 0 ? "active" : ""}"
-            onclick="switchModalImage(this, '${item.base}', '${v.suffix}')"
-          >${v.label}</button>`
-        )
-        .join("");
-
-      modalOrderBtn.onclick = () => orderDesign(item.code, item.name);
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function switchModalImage(btn, base, suffix) {
-      modalViewButtons.querySelectorAll(".view-chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-
-      const fallbackSrc = getImagePath(base, "");
-      modalMainImg.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackSrc;
-      };
-      modalMainImg.src = getImagePath(base, suffix);
-    }
-
-    function closeModal() {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-    modal.addEventListener("click", e => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
-    });
-
-    // =========================================================================
-    // 5. CURRENCY TOGGLE & WHATSAPP ORDERING
-    // =========================================================================
-    document.querySelectorAll(".currency-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentCurrency = btn.dataset.currency;
-        document.querySelectorAll(".currency-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        document.querySelectorAll(".pricing-price").forEach(el => {
-          const val = currentCurrency === "PKR" ? el.dataset.pkr : el.dataset.usd;
-          const unit = el.querySelector("span").outerHTML;
-          el.innerHTML = `${val} ${unit}`;
-        });
-      });
-    });
-
-    function openWhatsApp(message) {
-      const url = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-    }
-
-    function openWhatsAppGeneral() {
-      openWhatsApp(
-        "Hello Signature Rays Studio! I would like to commission a bespoke signature/monogram design."
-      );
-    }
-
-    function orderDesign(code, name) {
-      openWhatsApp(
-        `Hello Signature Rays Studio! I love design ${code} (${name}) and would like to order a custom version for my name.`
-      );
-    }
-
-    function orderPackage(packageName) {
-      openWhatsApp(
-        `Hello Signature Rays Studio! I would like to order the "${packageName}" package (${currentCurrency}).`
-      );
-    }
-
-    // Mobile Menu Toggle
-    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-      document.getElementById("navLinks").classList.toggle("open");
-    });
-
-    // Initial Render
-    renderGallery();
-  </script>
-</body>
-</html>
+          { label: "Brand Card", file: "SRG-022
