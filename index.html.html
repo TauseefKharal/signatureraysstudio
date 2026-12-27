@@ -7,7 +7,6 @@
   <meta name="description" content="Handcrafted calligraphic signatures, vertical Urdu art, botanical monograms, and luxury custom product mockups by Signature Rays Studio." />
   <link rel="icon" type="image/png" href="Brand Logo Circuler.png" />
 
-  <!-- Luxury Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -35,1063 +34,185 @@
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--sans);
-      background-color: var(--ivory);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ── Announcement Bar ── */
-    .announcement-bar {
-      background-color: var(--emerald);
-      color: #f4efe6;
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 10px 16px;
-      font-weight: 500;
-    }
-
-    /* ── Sticky Navbar ── */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-border);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 82px;
-      gap: 24px;
-    }
-
-    .nav-logo img {
-      height: 62px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--ink);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .currency-toggle {
-      display: inline-flex;
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .currency-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-
-    .currency-btn.active {
-      background: var(--emerald);
-      color: var(--white);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      font-weight: 600;
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background-color: var(--emerald);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--emerald-hover);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--emerald);
-      border-color: var(--gold);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--emerald);
-      color: var(--white);
-      border-color: var(--emerald);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      color: var(--emerald);
-      font-size: 18px;
-    }
-
-    /* ── Hero Section ── */
-    .hero {
-      padding: 56px 0 64px;
-      border-bottom: 1px solid var(--gold-border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .atelier-seal {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 4px 12px rgba(176, 141, 87, 0.15));
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(44px, 5vw, 66px);
-      font-weight: 500;
-      line-height: 1.06;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .hero-subtitle {
-      font-family: var(--serif);
-      font-size: clamp(22px, 2.5vw, 28px);
-      font-style: italic;
-      color: var(--emerald);
-      margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 30px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 32px;
-      padding-top: 22px;
-      border-top: 1px solid var(--gold-border);
-      width: 100%;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 600;
-      color: var(--emerald);
-      line-height: 1.1;
-    }
-
-    .stat-item span {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Hero Showcase Collage */
-    .hero-visual {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 16px;
-    }
-
-    .hero-card-main {
-      background: var(--white);
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .hero-card-main img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-    }
-
-    .hero-card-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .hero-card-small {
-      background: var(--white);
-      padding: 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .hero-card-small img {
-      width: 100%;
-      height: 198px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    /* ── Section Header Divider ── */
-    .section {
-      padding: 76px 0;
-    }
-
-    .section-alt {
-      background-color: var(--ivory-deep);
-      border-top: 1px solid var(--gold-border);
-      border-bottom: 1px solid var(--gold-border);
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .section-title-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 10px;
-    }
-
-    .section-title-line::before,
-    .section-title-line::after {
-      content: "";
-      height: 1px;
-      width: 56px;
-      background-color: var(--gold);
-      opacity: 0.65;
-    }
-
-    .section-title-line h2 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 3.2vw, 38px);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* ── Collection Highlights Strip ── */
-    .collections-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-
-    .collection-pill-card {
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .collection-pill-card:hover,
-    .collection-pill-card.active {
-      border-color: var(--emerald);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .collection-pill-card img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
-    }
-
-    .collection-pill-card h3 {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink);
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-
-    .collection-pill-card p {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-
-    /* ── Portfolio Filter & Search Bar ── */
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
-      background: var(--white);
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--gold-border);
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-tab {
-      background: transparent;
-      border: 1px solid var(--gold-border);
-      color: var(--ink);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      transition: all 0.2s ease;
-    }
-
-    .filter-tab:hover {
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-
-    .filter-tab.active {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: var(--white);
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 240px;
-      flex: 0 1 280px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 16px 9px 38px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-border);
-      background: var(--ivory);
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .search-box input:focus {
-      border-color: var(--emerald);
-      background: var(--white);
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      stroke: var(--muted);
-    }
-
-    /* ── Gallery Grid ── */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .design-card {
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .design-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--gold);
-    }
-
-    .card-media {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: var(--ivory-deep);
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .design-card:hover .card-media img {
-      transform: scale(1.03);
-    }
-
-    .card-code-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(19, 54, 38, 0.88);
-      color: #f6efe2;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      backdrop-filter: blur(4px);
-    }
-
-    .card-mockup-pill {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--emerald);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      border: 1px solid var(--gold-border);
-    }
-
-    .card-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-collection {
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .card-views {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .view-chip {
-      border: 1px solid var(--gold-border);
-      background: var(--ivory);
-      color: var(--muted);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      transition: all 0.2s ease;
-    }
-
-    .view-chip:hover {
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-
-    .view-chip.active {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: var(--white);
-    }
-
-    .card-footer {
-      margin-top: auto;
-      display: flex;
-      gap: 10px;
-    }
-
-    .card-footer .btn {
-      flex: 1;
-      padding: 10px 12px;
-      font-size: 11px;
-    }
-
-    /* ── Bespoke Packages / Pricing ── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .pricing-card {
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      padding: 34px 28px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-    }
-
-    .pricing-card.featured {
-      border: 2px solid var(--emerald);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-6px);
-    }
-
-    .featured-tag {
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--emerald);
-      color: var(--white);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .pricing-tier {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .pricing-name {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .pricing-price {
-      font-family: var(--serif);
-      font-size: 40px;
-      font-weight: 600;
-      color: var(--emerald);
-      margin-bottom: 18px;
-      line-height: 1;
-    }
-
-    .pricing-price span {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    .pricing-features {
-      list-style: none;
-      margin-bottom: 28px;
-      flex: 1;
-    }
-
-    .pricing-features li {
-      font-size: 14px;
-      color: var(--muted);
-      padding: 8px 0;
-      border-bottom: 1px solid #f0ebe1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pricing-features li::before {
-      content: "✦";
-      color: var(--gold);
-      font-size: 11px;
-    }
-
-    /* ── Atelier Process Section ── */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .process-step {
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      padding: 32px 26px;
-      text-align: center;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      border: 1px solid var(--gold-border);
-    }
-
-    .process-step h3 {
-      font-family: var(--serif);
-      font-size: 23px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-
-    .process-step p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* ── Footer ── */
-    .footer {
-      background-color: var(--emerald);
-      color: #e9e4da;
-      padding: 60px 0 32px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .footer-logo-wrap {
-      background: var(--ivory);
-      padding: 12px 26px;
-      border-radius: var(--radius-md);
-      margin-bottom: 22px;
-      border: 1px solid var(--gold);
-    }
-
-    .footer-logo-wrap img {
-      height: 60px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .footer-tagline {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 20px;
-      color: var(--gold-light);
-      margin-bottom: 22px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 28px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-light);
-    }
-
-    .footer-bottom {
-      width: 100%;
-      border-top: 1px solid rgba(214, 188, 139, 0.25);
-      padding-top: 22px;
-      font-size: 12px;
-      color: rgba(233, 228, 218, 0.72);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* ── Lightbox Modal ── */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 29, 22, 0.76);
-      backdrop-filter: blur(6px);
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--ivory);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius-lg);
-      max-width: 960px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-border);
-      background: var(--white);
-      color: var(--ink);
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-    }
-
-    .modal-close:hover {
-      background: var(--emerald);
-      color: var(--white);
-    }
-
-    .modal-image-pane {
-      background: var(--ivory-deep);
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-image-pane img {
-      max-height: 76vh;
-      width: 100%;
-      object-fit: contain;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .modal-info-pane {
-      padding: 36px 30px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-code {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .modal-title {
-      font-family: var(--serif);
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .modal-collection {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 18px;
-      color: var(--emerald);
-      margin-bottom: 20px;
-    }
-
-    .modal-section-label {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .modal-view-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .modal-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .modal-deliverables {
-      background: var(--white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      margin-bottom: 24px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .modal-deliverables div {
-      padding: 4px 0;
-    }
-
-    /* ── Responsive Breakpoints ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--ivory); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Announcement Bar */
+    .announcement-bar { background: var(--emerald); color: #f4efe6; text-align: center; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 10px 16px; font-weight: 500; }
+
+    /* Navbar */
+    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gold-border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 82px; gap: 24px; }
+    .nav-logo img { height: 62px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; color: var(--ink); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .currency-toggle { display: inline-flex; background: var(--white); border: 1px solid var(--gold-border); border-radius: 999px; padding: 3px; }
+    .currency-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); transition: all 0.2s; }
+    .currency-btn.active { background: var(--emerald); color: var(--white); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-sm); font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase; font-weight: 600; transition: all 0.25s; border: 1px solid transparent; }
+    .btn-primary { background: var(--emerald); color: var(--white); }
+    .btn-primary:hover { background: var(--emerald-hover); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn-outline { background: transparent; color: var(--emerald); border-color: var(--gold); }
+    .btn-outline:hover { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
+    .mobile-menu-btn { display: none; background: none; border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 8px 12px; color: var(--emerald); font-size: 18px; }
+
+    /* Hero */
+    .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--gold-border); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .hero-content { display: flex; flex-direction: column; align-items: flex-start; }
+    .atelier-seal { width: 84px; height: 84px; object-fit: contain; margin-bottom: 18px; filter: drop-shadow(0 4px 12px rgba(176, 141, 87, 0.15)); }
+    .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .hero-title { font-family: var(--serif); font-size: clamp(44px, 5vw, 66px); font-weight: 500; line-height: 1.06; color: var(--ink); margin-bottom: 14px; }
+    .hero-subtitle { font-family: var(--serif); font-size: clamp(22px, 2.5vw, 28px); font-style: italic; color: var(--emerald); margin-bottom: 18px; }
+    .hero-desc { font-size: 15px; color: var(--muted); max-width: 500px; margin-bottom: 30px; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .hero-stats { display: flex; gap: 32px; padding-top: 22px; border-top: 1px solid var(--gold-border); width: 100%; }
+    .stat-item strong { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--emerald); line-height: 1.1; }
+    .stat-item span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+    .hero-visual { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+    .hero-card-main { background: var(--white); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--gold-border); box-shadow: var(--shadow-md); overflow: hidden; }
+    .hero-card-main img { width: 100%; height: 430px; object-fit: cover; border-radius: var(--radius-sm); }
+    .hero-card-stack { display: flex; flex-direction: column; gap: 16px; }
+    .hero-card-small { background: var(--white); padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--gold-border); box-shadow: var(--shadow-sm); overflow: hidden; flex: 1; }
+    .hero-card-small img { width: 100%; height: 198px; object-fit: cover; border-radius: 6px; }
+
+    /* Sections */
+    .section { padding: 76px 0; }
+    .section-alt { background: var(--ivory-deep); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border); }
+    .section-heading { text-align: center; margin-bottom: 44px; }
+    .section-title-line { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 10px; }
+    .section-title-line::before, .section-title-line::after { content: ""; height: 1px; width: 56px; background: var(--gold); opacity: 0.65; }
+    .section-title-line h2 { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 38px); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+    .section-heading p { color: var(--muted); font-size: 15px; max-width: 600px; margin: 0 auto; }
+
+    /* Collections Strip */
+    .collections-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+    .collection-pill-card { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.25s; }
+    .collection-pill-card:hover, .collection-pill-card.active { border-color: var(--emerald); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .collection-pill-card img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; }
+    .collection-pill-card h3 { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); line-height: 1.2; margin-bottom: 3px; }
+    .collection-pill-card p { font-size: 12px; color: var(--muted); line-height: 1.3; }
+
+    /* Controls & Gallery */
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; background: var(--white); padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--gold-border); }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tab { background: transparent; border: 1px solid var(--gold-border); color: var(--ink); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; transition: all 0.2s; }
+    .filter-tab:hover { border-color: var(--emerald); color: var(--emerald); }
+    .filter-tab.active { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
+    .search-box { position: relative; min-width: 240px; flex: 0 1 280px; }
+    .search-box input { width: 100%; padding: 9px 16px 9px 38px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--ivory); font-family: var(--sans); font-size: 13px; color: var(--ink); outline: none; }
+    .search-box input:focus { border-color: var(--emerald); background: var(--white); }
+    .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--muted); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .design-card { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.3s; display: flex; flex-direction: column; }
+    .design-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .card-media { position: relative; aspect-ratio: 4 / 5; background: var(--ivory-deep); overflow: hidden; cursor: pointer; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .design-card:hover .card-media img { transform: scale(1.03); }
+    .card-code-badge { position: absolute; top: 12px; left: 12px; background: rgba(19, 54, 38, 0.88); color: #f6efe2; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; font-weight: 600; }
+    .card-mockup-pill { position: absolute; bottom: 12px; right: 12px; background: rgba(255, 255, 255, 0.92); color: var(--emerald); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; font-weight: 600; border: 1px solid var(--gold-border); }
+    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-collection { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+    .card-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.2; margin-bottom: 14px; }
+    .card-views { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .view-chip { border: 1px solid var(--gold-border); background: var(--ivory); color: var(--muted); font-size: 11px; padding: 4px 10px; border-radius: 999px; transition: all 0.2s; }
+    .view-chip:hover { border-color: var(--emerald); color: var(--emerald); }
+    .view-chip.active { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
+    .card-footer { margin-top: auto; display: flex; gap: 10px; }
+    .card-footer .btn { flex: 1; padding: 10px 12px; font-size: 11px; }
+
+    /* Pricing & Process */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
+    .pricing-card { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 34px 28px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); position: relative; }
+    .pricing-card.featured { border: 2px solid var(--emerald); box-shadow: var(--shadow-md); transform: translateY(-6px); }
+    .featured-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--emerald); color: var(--white); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .pricing-tier { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+    .pricing-name { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+    .pricing-price { font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--emerald); margin-bottom: 18px; line-height: 1; }
+    .pricing-price span { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); }
+    .pricing-features { list-style: none; margin-bottom: 28px; flex: 1; }
+    .pricing-features li { font-size: 14px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid #f0ebe1; display: flex; align-items: center; gap: 10px; }
+    .pricing-features li::before { content: "✦"; color: var(--gold); font-size: 11px; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .process-step { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 32px 26px; text-align: center; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--emerald-soft); color: var(--emerald); font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 16px; border: 1px solid var(--gold-border); }
+    .process-step h3 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+    .process-step p { font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    .footer { background: var(--emerald); color: #e9e4da; padding: 60px 0 32px; }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .footer-logo-wrap { background: var(--ivory); padding: 12px 26px; border-radius: var(--radius-md); margin-bottom: 22px; border: 1px solid var(--gold); }
+    .footer-logo-wrap img { height: 60px; width: auto; object-fit: contain; }
+    .footer-tagline { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--gold-light); margin-bottom: 22px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-bottom: 28px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom { width: 100%; border-top: 1px solid rgba(214, 188, 139, 0.25); padding-top: 22px; font-size: 12px; color: rgba(233, 228, 218, 0.72); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 29, 22, 0.76); backdrop-filter: blur(6px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--ivory); border: 1px solid var(--gold); border-radius: var(--radius-lg); max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; display: grid; grid-template-columns: 1.15fr 0.85fr; position: relative; box-shadow: var(--shadow-lg); }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold-border); background: var(--white); color: var(--ink); font-size: 20px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .modal-close:hover { background: var(--emerald); color: var(--white); }
+    .modal-image-pane { background: var(--ivory-deep); padding: 24px; display: flex; align-items: center; justify-content: center; }
+    .modal-image-pane img { max-height: 76vh; width: 100%; object-fit: contain; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+    .modal-info-pane { padding: 36px 30px; display: flex; flex-direction: column; }
+    .modal-code { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+    .modal-title { font-family: var(--serif); font-size: 36px; font-weight: 600; color: var(--ink); line-height: 1.1; margin-bottom: 6px; }
+    .modal-collection { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--emerald); margin-bottom: 20px; }
+    .modal-section-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .modal-view-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .modal-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .modal-deliverables { background: var(--white); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 24px; font-size: 13px; color: var(--ink); }
+    .modal-deliverables div { padding: 4px 0; }
+
+    /* Responsive */
     @media (max-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .collections-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .pricing-grid {
-        grid-template-columns: 1fr;
-      }
-      .pricing-card.featured {
-        transform: none;
-      }
-      .modal-box {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .pricing-grid, .modal-box { grid-template-columns: 1fr; }
+      .collections-strip, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-card.featured { transform: none; }
     }
-
     @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 82px;
-        left: 0;
-        right: 0;
-        background: var(--ivory);
-        flex-direction: column;
-        padding: 20px;
-        border-bottom: 1px solid var(--gold-border);
-        gap: 16px;
-      }
-      .nav-links.open {
-        display: flex;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-      .nav-actions .btn {
-        display: none;
-      }
-      .collections-strip,
-      .gallery-grid,
-      .process-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-visual {
-        grid-template-columns: 1fr;
-      }
-      .hero-card-main img {
-        height: 320px;
-      }
-      .hero-card-stack {
-        flex-direction: row;
-      }
-      .hero-card-small img {
-        height: 150px;
-      }
+      .nav-links { display: none; position: absolute; top: 82px; left: 0; right: 0; background: var(--ivory); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--gold-border); gap: 16px; }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-actions .btn { display: none; }
+      .collections-strip, .gallery-grid, .process-grid, .hero-visual { grid-template-columns: 1fr; }
+      .hero-card-main img { height: 320px; }
+      .hero-card-stack { flex-direction: row; }
+      .hero-card-small img { height: 150px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
   <div class="announcement-bar">
     Bespoke Signature &amp; Monogram Design &nbsp;&bull;&nbsp; Private Commissions Now Open Worldwide
   </div>
 
-  <!-- Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="nav-logo" aria-label="Signature Rays Studio Home">
         <img src="Brand logo green.png" alt="Signature Rays Studio Logo" onerror="this.onerror=null; this.src='Brand Logo.png'" />
       </a>
-
       <ul class="nav-links" id="navLinks">
         <li><a href="#collections">Collections</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#packages">Bespoke Packages</a></li>
         <li><a href="#atelier">The Atelier</a></li>
       </ul>
-
       <div class="nav-actions">
         <div class="currency-toggle" role="group" aria-label="Currency Selector">
           <button class="currency-btn active" data-currency="PKR">PKR</button>
@@ -1103,7 +224,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
@@ -1114,104 +234,60 @@
         <p class="hero-desc">
           Handcrafted calligraphic identities, vertical Urdu name art, botanical initials, and luxury physical product mockups created for discerning individuals, executives, and gifting worldwide.
         </p>
-
         <div class="hero-cta-group">
           <button class="btn btn-primary" onclick="openWhatsAppGeneral()">Begin Commission</button>
           <a href="#portfolio" class="btn btn-outline">Explore 24 Designs</a>
         </div>
-
         <div class="hero-stats">
-          <div class="stat-item">
-            <strong>24</strong>
-            <span>Curated Artworks</span>
-          </div>
-          <div class="stat-item">
-            <strong>5+</strong>
-            <span>Mockup Finishes</span>
-          </div>
-          <div class="stat-item">
-            <strong>100%</strong>
-            <span>Hand-Lettered</span>
-          </div>
+          <div class="stat-item"><strong>24</strong><span>Curated Artworks</span></div>
+          <div class="stat-item"><strong>5+</strong><span>Mockup Finishes</span></div>
+          <div class="stat-item"><strong>100%</strong><span>Hand-Lettered</span></div>
         </div>
       </div>
 
-      <!-- Visual Preview Collage -->
       <div class="hero-visual">
         <div class="hero-card-main">
-          <img
-            src="SR-002(B)-crystal.jpeg"
-            alt="Fatima Noor Crystal Display"
-            onerror="this.onerror=null; this.src='SR-002.jpeg'"
-          />
+          <img src="SR-002(B)-crystal.jpeg" alt="Fatima Noor Crystal Display" onerror="this.onerror=null; this.src='SR-002.jpeg'" />
         </div>
         <div class="hero-card-stack">
           <div class="hero-card-small">
-            <img
-              src="SRG-018-laptop.jpeg"
-              alt="K & A Eternal Collection Laptop Mockup"
-              onerror="this.onerror=null; this.src='SRG-018.jpeg'"
-            />
+            <img src="SRG-018-laptop.jpeg" alt="K & A Laptop Mockup" onerror="this.onerror=null; this.src='SRG-018.jpeg'" />
           </div>
           <div class="hero-card-small">
-            <img
-              src="SRU-002-mobile.jpeg"
-              alt="Sohaib Urdu Calligraphy Phone Case"
-              onerror="this.onerror=null; this.src='SR-U-002.jpeg'"
-            />
+            <img src="SRU-002-mobile.jpeg" alt="Sohaib Urdu Phone Case" onerror="this.onerror=null; this.src='SR-U-002.jpeg'" />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Collections Highlight Strip -->
   <section class="section" id="collections" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-heading">
-        <div class="section-title-line">
-          <h2>The Signature Collections</h2>
-        </div>
+        <div class="section-title-line"><h2>The Signature Collections</h2></div>
         <p>Select a series below to filter the atelier archive.</p>
       </div>
-
       <div class="collections-strip">
         <div class="collection-pill-card active" onclick="selectCategory('all', this)">
           <img src="SRG-0013.jpeg" alt="All Collections" />
-          <div>
-            <h3>Full Archive</h3>
-            <p>All 24 bespoke designs &amp; mockups</p>
-          </div>
+          <div><h3>Full Archive</h3><p>All 24 bespoke designs &amp; mockups</p></div>
         </div>
-
         <div class="collection-pill-card" onclick="selectCategory('signatures', this)">
           <img src="SR-002.jpeg" alt="Signature Series" />
-          <div>
-            <h3>Signature Series</h3>
-            <p>SR &amp; SRG Royal, Artistic &amp; Majestic</p>
-          </div>
+          <div><h3>Signature Series</h3><p>SR &amp; SRG Royal, Artistic &amp; Majestic</p></div>
         </div>
-
         <div class="collection-pill-card" onclick="selectCategory('vertical', this)">
           <img src="SRV-U-21.jpeg" alt="Vertical and Urdu" />
-          <div>
-            <h3>Vertical &amp; Urdu</h3>
-            <p>SRU &amp; SRV calligraphic name art</p>
-          </div>
+          <div><h3>Vertical &amp; Urdu</h3><p>SRU &amp; SRV calligraphic name art</p></div>
         </div>
-
         <div class="collection-pill-card" onclick="selectCategory('monograms', this)">
           <img src="SR-R-001.jpeg" alt="Botanical Monograms" />
-          <div>
-            <h3>Monograms</h3>
-            <p>Single-letter floral &amp; botanical initials</p>
-          </div>
+          <div><h3>Monograms</h3><p>Single-letter floral &amp; botanical initials</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Full 24-Design Portfolio Gallery -->
   <section class="section" id="portfolio" style="padding-top: 24px;">
     <div class="container">
       <div class="controls-bar">
@@ -1221,30 +297,21 @@
           <button class="filter-tab" data-filter="vertical">Vertical &amp; Urdu (SRU / SRV)</button>
           <button class="filter-tab" data-filter="monograms">Single-Letter Monograms</button>
         </div>
-
         <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="searchInput" placeholder="Search name or code (e.g. Ayesha, SRG-018)..." />
         </div>
       </div>
-
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
 
-  <!-- Bespoke Packages & Pricing -->
   <section class="section section-alt" id="packages">
     <div class="container">
       <div class="section-heading">
-        <div class="section-title-line">
-          <h2>Bespoke Commission Packages</h2>
-        </div>
+        <div class="section-title-line"><h2>Bespoke Commission Packages</h2></div>
         <p>Every signature is hand-drawn from scratch and delivered in print-ready high resolution.</p>
       </div>
-
       <div class="pricing-grid">
         <div class="pricing-card">
           <div class="pricing-tier">Tier 01 &bull; Digital Essential</div>
@@ -1259,7 +326,6 @@
           </ul>
           <button class="btn btn-outline" onclick="orderPackage('Signature Identity')">Order on WhatsApp</button>
         </div>
-
         <div class="pricing-card featured">
           <div class="featured-tag">Most Popular</div>
           <div class="pricing-tier">Tier 02 &bull; Complete Showcase</div>
@@ -1274,7 +340,6 @@
           </ul>
           <button class="btn btn-primary" onclick="orderPackage('Royal Atelier Suite')">Commission Suite</button>
         </div>
-
         <div class="pricing-card">
           <div class="pricing-tier">Tier 03 &bull; Executive &amp; Gifting</div>
           <h3 class="pricing-name">Master Collector</h3>
@@ -1292,16 +357,12 @@
     </div>
   </section>
 
-  <!-- The Atelier Process -->
   <section class="section" id="atelier">
     <div class="container">
       <div class="section-heading">
-        <div class="section-title-line">
-          <h2>The Atelier Process</h2>
-        </div>
+        <div class="section-title-line"><h2>The Atelier Process</h2></div>
         <p>From your name to a timeless personal emblem in three effortless steps.</p>
       </div>
-
       <div class="process-grid">
         <div class="process-step">
           <div class="step-num">I</div>
@@ -1322,14 +383,10 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-logo-wrap">
-        <img src="Brand Logo.png" alt="Signature Rays Studio" />
-      </div>
+      <div class="footer-logo-wrap"><img src="Brand Logo.png" alt="Signature Rays Studio" /></div>
       <div class="footer-tagline">&ldquo;Every Signature Carries Its Own Aura.&rdquo;</div>
-
       <div class="footer-links">
         <a href="#collections">Collections</a>
         <a href="#portfolio">Archive</a>
@@ -1337,7 +394,6 @@
         <a href="https://instagram.com/signature_rays_studio" target="_blank" rel="noopener">Instagram (@signature_rays_studio)</a>
         <a href="#" onclick="openWhatsAppGeneral(); return false;">WhatsApp Business</a>
       </div>
-
       <div class="footer-bottom">
         <span>&copy; 2026 Signature Rays Studio. All Rights Reserved.</span>
         <span>Handcrafted Calligraphic Identities &amp; Bespoke Monograms</span>
@@ -1345,267 +401,187 @@
     </div>
   </footer>
 
-  <!-- Interactive Design Lightbox Modal -->
   <div class="modal-overlay" id="designModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <button class="modal-close" id="modalCloseBtn" aria-label="Close Preview">&times;</button>
-
-      <div class="modal-image-pane">
-        <img id="modalMainImg" src="" alt="Design Preview" />
-      </div>
-
+      <div class="modal-image-pane"><img id="modalMainImg" src="" alt="Design Preview" /></div>
       <div class="modal-info-pane">
-        <div class="modal-code" id="modalCode">SRG-018</div>
-        <h3 class="modal-title" id="modalTitle">K &amp; A</h3>
-        <div class="modal-collection" id="modalCollection">Eternal Collection</div>
-
+        <div class="modal-code" id="modalCode"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-collection" id="modalCollection"></div>
         <div class="modal-section-label">Preview Product Finishes</div>
         <div class="modal-view-buttons" id="modalViewButtons"></div>
-
-        <p class="modal-desc" id="modalDesc">
-          Available as a bespoke adaptation for your own name, complete with high-resolution transparent PNGs, presentation card, and custom product mockups.
-        </p>
-
+        <p class="modal-desc">Available as a bespoke adaptation for your own name, complete with high-resolution transparent PNGs, presentation card, and custom product mockups.</p>
         <div class="modal-deliverables">
           <div><strong>&#10022; Format:</strong> Brand Card + Transparent PNG + Mockups</div>
           <div><strong>&#10022; Customization:</strong> Tailored to your name &amp; palette</div>
           <div><strong>&#10022; Ordering:</strong> Direct WhatsApp Atelier Consultation</div>
         </div>
-
-        <button class="btn btn-primary" id="modalOrderBtn" style="width: 100%; margin-top: auto;">
-          Order This Style on WhatsApp
-        </button>
+        <button class="btn btn-primary" id="modalOrderBtn" style="width: 100%; margin-top: auto;">Order This Style on WhatsApp</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. STUDIO CONFIGURATION — UPDATE YOUR WHATSAPP NUMBER HERE
-    // =========================================================================
     const STUDIO_CONFIG = {
-      whatsappNumber: "923000000000",
+      whatsappNumber: "923000000000", // Replace with your WhatsApp number (country code + number, no +)
       instagramHandle: "@signature_rays_studio"
     };
 
-    // =========================================================================
-    // 2. COMPLETE 24-DESIGN CATALOG (EXACT FILENAMES FROM YOUR REPOSITORY)
-    // =========================================================================
     const DESIGNS = [
-      {
-        id: "SR-002",
-        code: "SR-002(B)",
-        name: "Fatima Noor",
-        collection: "Royal Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SR-002.jpeg" },
-          { label: "Crystal", file: "SR-002(B)-crystal.jpeg" },
-          { label: "Mug", file: "SR-002(B)-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SR-E-001",
-        code: "SR-E-001",
-        name: "Letter E",
-        collection: "Botanical Monogram",
-        category: "monograms",
-        views: [
-          { label: "Brand Card", file: "SR-E-001.jpeg" },
-          { label: "Crystal", file: "SRE-001-crystal.jpeg" },
-          { label: "Mug", file: "SR-E-001-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-004",
-        code: "SRG-004",
-        name: "William",
-        collection: "Artistic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-004.jpeg" },
-          { label: "Crystal", file: "SRG-004-crystal.jpeg" },
-          { label: "Mug", file: "SRG-004-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-005",
-        code: "SRG-005",
-        name: "Moeed Khan",
-        collection: "Royal Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-005.jpeg" },
-          { label: "Crystal", file: "SRG-005-crystal.jpeg" },
-          { label: "Mug", file: "SRG-005-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-006",
-        code: "SRG-006",
-        name: "Jastin",
-        collection: "Heritage Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-006.jpeg" },
-          { label: "Crystal", file: "SRG-006-crystal.jpeg" },
-          { label: "Mug", file: "SRG-006-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-007",
-        code: "SRG-007",
-        name: "Burhan Tareen",
-        collection: "Royal Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-007.jpeg" },
-          { label: "Crystal", file: "SRG-007-crystal.jpeg" },
-          { label: "Mug", file: "SRG-007-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-008",
-        code: "SRG-008",
-        name: "Toua",
-        collection: "Artistic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-008.jpeg" },
-          { label: "Crystal", file: "SRG-008-crystal.jpeg" },
-          { label: "Mug", file: "SRG-008-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-009",
-        code: "SRG-009",
-        name: "Namoon",
-        collection: "Artistic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-009.jpeg" },
-          { label: "Crystal", file: "SRG-009-crystal.jpeg" },
-          { label: "Mug", file: "SRG-009-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-010",
-        code: "SRG-010",
-        name: "Saira",
-        collection: "Floral Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-010.jpeg" },
-          { label: "Crystal", file: "SRG-010-crystal.jpeg" },
-          { label: "Mug", file: "SRG-010-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-011",
-        code: "SRG-011",
-        name: "Qinxue Li",
-        collection: "Imperial Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-011.jpeg" },
-          { label: "Crystal", file: "SRG-011-crystal.jpeg" },
-          { label: "Mug", file: "SRG-011-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-012",
-        code: "SRG-012",
-        name: "Yanming",
-        collection: "Artistic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-012.jpeg" },
-          { label: "Crystal", file: "SRG-012-crystal.jpeg" },
-          { label: "Mug", file: "SRG-012-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-0013",
-        code: "SRG-0013",
-        name: "Ayesha",
-        collection: "Majestic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-0013.jpeg" },
-          { label: "Crystal", file: "SRG-013-crystal.jpeg" },
-          { label: "Mug", file: "SRG-013-mug.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-014",
-        code: "SRG-014",
-        name: "Wang Yuting",
-        collection: "Celestial Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-014.jpeg" },
-          { label: "Bottle", file: "SRG-014-bottle.jpeg" },
-          { label: "Laptop", file: "SRG-014-laptop.jpeg" },
-          { label: "Mobile", file: "SRG-014-mobile.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-16",
-        code: "SRG-016",
-        name: "Mehfooz ul Haq",
-        collection: "Timeless Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-16.jpeg" },
-          { label: "Bottle", file: "SRG-016-bottle.jpeg" },
-          { label: "Laptop", file: "SRG-016-laptop.jpeg" },
-          { label: "Mobile", file: "SRG-016-mobile.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-018",
-        code: "SRG-018",
-        name: "K & A",
-        collection: "Eternal Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-018.jpeg" },
-          { label: "Bottle", file: "SRG-018-bottle.jpeg" },
-          { label: "Laptop", file: "SRG-018-laptop.jpeg" },
-          { label: "Mobile", file: "SRG-018-mobile.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-0019",
-        code: "SRG-19(B)",
-        name: "Yin Minhao · 殷民昊",
-        collection: "Majestic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-0019.jpeg" },
-          { label: "Bottle", file: "SRG-19(B)-bottle.jpeg" },
-          { label: "Laptop", file: "SRG-19(B)-laptop.jpeg" },
-          { label: "Mobile", file: "SRG-19(B)-mobile.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-019",
-        code: "SRG-019",
-        name: "Yin Minhao · 殷民昊",
-        collection: "Majestic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-019.jpeg" },
-          { label: "Bottle", file: "SRG-019-bottle.jpeg" },
-          { label: "Laptop", file: "SRG-019-laptop.jpeg" },
-          { label: "Mobile", file: "SRG-019-mobile.jpeg" }
-        ]
-      },
-      {
-        id: "SRG-022",
-        code: "SRG-22",
-        name: "Yi Zi Yi",
-        collection: "Majestic Collection",
-        category: "signatures",
-        views: [
-          { label: "Brand Card", file: "SRG-022
+      { id: "SR-002", code: "SR-002(B)", name: "Fatima Noor", collection: "Royal Collection", category: "signatures", views: [{ label: "Brand Card", file: "SR-002.jpeg" }, { label: "Crystal", file: "SR-002(B)-crystal.jpeg" }, { label: "Mug", file: "SR-002(B)-mug.jpeg" }] },
+      { id: "SR-E-001", code: "SR-E-001", name: "Letter E", collection: "Botanical Monogram", category: "monograms", views: [{ label: "Brand Card", file: "SR-E-001.jpeg" }, { label: "Crystal", file: "SRE-001-crystal.jpeg" }, { label: "Mug", file: "SR-E-001-mug.jpeg" }] },
+      { id: "SRG-004", code: "SRG-004", name: "William", collection: "Artistic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-004.jpeg" }, { label: "Crystal", file: "SRG-004-crystal.jpeg" }, { label: "Mug", file: "SRG-004-mug.jpeg" }] },
+      { id: "SRG-005", code: "SRG-005", name: "Moeed Khan", collection: "Royal Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-005.jpeg" }, { label: "Crystal", file: "SRG-005-crystal.jpeg" }, { label: "Mug", file: "SRG-005-mug.jpeg" }] },
+      { id: "SRG-006", code: "SRG-006", name: "Jastin", collection: "Heritage Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-006.jpeg" }, { label: "Crystal", file: "SRG-006-crystal.jpeg" }, { label: "Mug", file: "SRG-006-mug.jpeg" }] },
+      { id: "SRG-007", code: "SRG-007", name: "Burhan Tareen", collection: "Royal Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-007.jpeg" }, { label: "Crystal", file: "SRG-007-crystal.jpeg" }, { label: "Mug", file: "SRG-007-mug.jpeg" }] },
+      { id: "SRG-008", code: "SRG-008", name: "Toua", collection: "Artistic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-008.jpeg" }, { label: "Crystal", file: "SRG-008-crystal.jpeg" }, { label: "Mug", file: "SRG-008-mug.jpeg" }] },
+      { id: "SRG-009", code: "SRG-009", name: "Namoon", collection: "Artistic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-009.jpeg" }, { label: "Crystal", file: "SRG-009-crystal.jpeg" }, { label: "Mug", file: "SRG-009-mug.jpeg" }] },
+      { id: "SRG-010", code: "SRG-010", name: "Saira", collection: "Floral Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-010.jpeg" }, { label: "Crystal", file: "SRG-010-crystal.jpeg" }, { label: "Mug", file: "SRG-010-mug.jpeg" }] },
+      { id: "SRG-011", code: "SRG-011", name: "Qinxue Li", collection: "Imperial Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-011.jpeg" }, { label: "Crystal", file: "SRG-011-crystal.jpeg" }, { label: "Mug", file: "SRG-011-mug.jpeg" }] },
+      { id: "SRG-012", code: "SRG-012", name: "Yanming", collection: "Artistic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-012.jpeg" }, { label: "Crystal", file: "SRG-012-crystal.jpeg" }, { label: "Mug", file: "SRG-012-mug.jpeg" }] },
+      { id: "SRG-0013", code: "SRG-0013", name: "Ayesha", collection: "Majestic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-0013.jpeg" }, { label: "Crystal", file: "SRG-013-crystal.jpeg" }, { label: "Mug", file: "SRG-013-mug.jpeg" }] },
+      { id: "SRG-014", code: "SRG-014", name: "Wang Yuting", collection: "Celestial Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-014.jpeg" }, { label: "Bottle", file: "SRG-014-bottle.jpeg" }, { label: "Laptop", file: "SRG-014-laptop.jpeg" }, { label: "Mobile", file: "SRG-014-mobile.jpeg" }] },
+      { id: "SRG-16", code: "SRG-016", name: "Mehfooz ul Haq", collection: "Timeless Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-16.jpeg" }, { label: "Bottle", file: "SRG-016-bottle.jpeg" }, { label: "Mobile", file: "SRG-016-mobile.jpeg" }] },
+      { id: "SRG-018", code: "SRG-018", name: "K & A", collection: "Eternal Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-018.jpeg" }, { label: "Bottle", file: "SRG-018-bottle.jpeg" }, { label: "Laptop", file: "SRG-018-laptop.jpeg" }, { label: "Mobile", file: "SRG-018-mobile.jpeg" }] },
+      { id: "SRG-0019", code: "SRG-19(B)", name: "Yin Minhao · 殷民昊", collection: "Majestic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-0019.jpeg" }, { label: "Bottle", file: "SRG-19(B)-bottle.jpeg" }, { label: "Laptop", file: "SRG-19(B)-laptop.jpeg" }, { label: "Mobile", file: "SRG-19(B)-mobile.jpeg" }] },
+      { id: "SRG-019", code: "SRG-019", name: "Yin Minhao · 殷民昊", collection: "Majestic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-019.jpeg" }, { label: "Bottle", file: "SRG-019-bottle.jpeg" }, { label: "Laptop", file: "SRG-019-laptop.jpeg" }, { label: "Mobile", file: "SRG-019-mobile.jpeg" }] },
+      { id: "SRG-022", code: "SRG-22", name: "Yi Zi Yi", collection: "Majestic Collection", category: "signatures", views: [{ label: "Brand Card", file: "SRG-022.jpeg" }, { label: "Bottle", file: "SRG-22-bottle.jpeg" }, { label: "Laptop", file: "SRG-22-laptop.jpeg" }, { label: "Mobile", file: "SRG-22-mobile.jpeg" }] },
+      { id: "SR-M-001", code: "SR-M-001", name: "Letter M", collection: "Botanical Collection", category: "monograms", views: [{ label: "Brand Card", file: "SR-M-001.jpeg" }, { label: "Bottle", file: "SR-M-001-bottle.jpeg" }, { label: "Laptop", file: "SR-M-001-laptop.jpeg" }, { label: "Mobile", file: "SR-M-001-mobile.jpeg" }] },
+      { id: "SR-R-001", code: "SR-R-001", name: "Letter R", collection: "Botanical Collection", category: "monograms", views: [{ label: "Brand Card", file: "SR-R-001.jpeg" }, { label: "Bottle", file: "SR-R-001-bottle.jpeg" }, { label: "Laptop", file: "SR-R-001-laptop.jpeg" }, { label: "Mobile", file: "SR-R-001-mobile.jpeg" }] },
+      { id: "SR-U-002", code: "SRU-002", name: "Sohaib · صہیب", collection: "Unique Collection", category: "vertical", views: [{ label: "Brand Card", file: "SR-U-002.jpeg" }, { label: "Bottle", file: "SRU-002-bottle.jpeg" }, { label: "Laptop", file: "SRU-002-laptop.jpeg" }, { label: "Mobile", file: "SRU-002-mobile.jpeg" }] },
+      { id: "SRV-015", code: "SRG-015", name: "Ju Xingyu", collection: "Ethereal Collection", category: "vertical", views: [{ label: "Brand Card", file: "SRV-015.jpeg" }, { label: "Bottle", file: "SRG-015-bottle.jpeg" }, { label: "Laptop", file: "SRG-015-laptop.jpeg" }, { label: "Mobile", file: "SRG-015-mobile.jpeg" }] },
+      { id: "SRV-U-017", code: "SRG-017", name: "Asim · عاصم", collection: "Royal Collection", category: "vertical", views: [{ label: "Brand Card", file: "SRV-U-017.jpeg" }, { label: "Bottle", file: "SRG-017-bottle.jpeg" }, { label: "Laptop", file: "SRG-017-laptop.jpeg" }, { label: "Mobile", file: "SRG-017-mobile.jpeg" }] },
+      { id: "SRV-U-21", code: "SRG-21", name: "Ali · علی", collection: "Majestic Collection", category: "vertical", views: [{ label: "Brand Card", file: "SRV-U-21.jpeg" }, { label: "Bottle", file: "SRG-21-bottle.jpeg" }, { label: "Laptop", file: "SRG-21-laptop.jpeg" }, { label: "Mobile", file: "SRG-21-mobile.jpeg" }] }
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const collectionCards = document.querySelectorAll(".collection-pill-card");
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentCurrency = "PKR";
+
+    function renderGallery() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = DESIGNS.filter(item =>
+        (activeCategory === "all" || item.category === activeCategory) &&
+        (!q || item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.collection.toLowerCase().includes(q))
+      );
+
+      if (!filtered.length) {
+        galleryGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);">No designs matched "<strong>${searchQuery}</strong>".</div>`;
+        return;
+      }
+
+      galleryGrid.innerHTML = filtered.map(item => {
+        const defaultFile = item.views[0].file;
+        const chips = item.views.map((v, i) =>
+          `<button class="view-chip ${i === 0 ? "active" : ""}" onclick="switchCardImage(this, '${v.file}', '${defaultFile}')">${v.label}</button>`
+        ).join("");
+        return `
+          <article class="design-card">
+            <div class="card-media" onclick="openModal('${item.id}')">
+              <span class="card-code-badge">${item.code}</span>
+              <span class="card-mockup-pill">${item.views.length} Views</span>
+              <img src="${defaultFile}" alt="${item.name}" loading="lazy" onerror="this.onerror=null; this.src='Brand Logo Circuler.png';" />
+            </div>
+            <div class="card-body">
+              <div class="card-collection">${item.collection}</div>
+              <h3 class="card-title">${item.name}</h3>
+              <div class="card-views">${chips}</div>
+              <div class="card-footer">
+                <button class="btn btn-outline" onclick="openModal('${item.id}')">Preview</button>
+                <button class="btn btn-primary" onclick="orderDesign('${item.code}', '${item.name}')">Order</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function switchCardImage(btn, file, fallbackFile) {
+      const card = btn.closest(".design-card");
+      const img = card.querySelector(".card-media img");
+      card.querySelectorAll(".view-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      img.onerror = function () { this.onerror = null; this.src = fallbackFile; };
+      img.src = file;
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      filterTabs.forEach(t => t.classList.toggle("active", t.dataset.filter === cat));
+      collectionCards.forEach(c => c.classList.remove("active"));
+      renderGallery();
+    }
+
+    function selectCategory(cat, el) {
+      setCategory(cat);
+      if (el) el.classList.add("active");
+      document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+    }
+
+    filterTabs.forEach(tab => tab.addEventListener("click", () => setCategory(tab.dataset.filter)));
+    searchInput.addEventListener("input", e => { searchQuery = e.target.value; renderGallery(); });
+
+    const modal = document.getElementById("designModal");
+    const modalMainImg = document.getElementById("modalMainImg");
+    const modalCode = document.getElementById("modalCode");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCollection = document.getElementById("modalCollection");
+    const modalViewButtons = document.getElementById("modalViewButtons");
+    const modalOrderBtn = document.getElementById("modalOrderBtn");
+
+    function openModal(id) {
+      const item = DESIGNS.find(d => d.id === id);
+      if (!item) return;
+      const defaultFile = item.views[0].file;
+      modalCode.textContent = item.code;
+      modalTitle.textContent = item.name;
+      modalCollection.textContent = item.collection;
+      modalMainImg.onerror = function () { this.onerror = null; this.src = "Brand Logo Circuler.png"; };
+      modalMainImg.src = defaultFile;
+      modalViewButtons.innerHTML = item.views.map((v, i) =>
+        `<button class="view-chip ${i === 0 ? "active" : ""}" onclick="switchModalImage(this, '${v.file}', '${defaultFile}')">${v.label}</button>`
+      ).join("");
+      modalOrderBtn.onclick = () => orderDesign(item.code, item.name);
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function switchModalImage(btn, file, fallbackFile) {
+      modalViewButtons.querySelectorAll(".view-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      modalMainImg.onerror = function () { this.onerror = null; this.src = fallbackFile; };
+      modalMainImg.src = file;
+    }
+
+    function closeModal() { modal.classList.remove("open"); document.body.style.overflow = ""; }
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentCurrency = btn.dataset.currency;
+        document.querySelectorAll(".currency-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".pricing-price").forEach(el => {
+          const val = currentCurrency === "PKR" ? el.dataset.pkr : el.dataset.usd;
+          el.innerHTML = `${val} ${el.querySelector("span").outerHTML}`;
+        });
+      });
+    });
+
+    function openWhatsApp(msg) { window.open(`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); }
+    function openWhatsAppGeneral() { openWhatsApp("Hello Signature Rays Studio! I would like to commission a bespoke signature/monogram design."); }
+    function orderDesign(code, name) { openWhatsApp(`Hello Signature Rays Studio! I love design ${code} (${name}) and would like to order a custom version for my name.`); }
+    function orderPackage(pkg) { openWhatsApp(`Hello Signature Rays Studio! I would like to order the "${pkg}" package (${currentCurrency}).`); }
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
+
+    renderGallery();
+  </script>
+</body>
+</html>
